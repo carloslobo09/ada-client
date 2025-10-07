@@ -1,0 +1,10 @@
+services:
+  api:
+    image: ada-service:${TAG:-stg}
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
